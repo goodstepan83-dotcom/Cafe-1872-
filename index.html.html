@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1872 cafe — уютное кафе в центре Москвы</title>
+<meta name="description" content="Вкусный кофе, десерты и завтраки. Ждем вас каждый день. Ленинский проспект 72/2.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brown: #4a2f22;
+    --brown-light: #7a5340;
+    --caramel: #b98a5e;
+    --beige: #f3eadc;
+    --cream: #faf5ec;
+    --green: #1f3a2e;
+    --green-light: #2e5443;
+    --text: #3a2a21;
+    --radius: 22px;
+    --shadow: 0 18px 40px rgba(60, 38, 25, .14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .logo { font-family: 'Playfair Display', Georgia, serif; }
+  a { color: inherit; text-decoration: none; }
+  .container { width: min(1120px, 100% - 40px); margin-inline: auto; }
+
+  /* Кнопки */
+  .btn {
+    display: inline-block;
+    padding: 14px 30px;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: .02em;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: transform .25s ease, background .25s ease, color .25s ease, box-shadow .25s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--caramel); color: #fff; box-shadow: 0 10px 24px rgba(185, 138, 94, .35); }
+  .btn-primary:hover { background: #a67549; }
+  .btn-green { background: var(--green); color: var(--cream); box-shadow: 0 10px 24px rgba(31, 58, 46, .3); }
+  .btn-green:hover { background: var(--green-light); }
+  .btn-sm { padding: 10px 22px; font-size: 14px; }
+
+  /* Шапка */
+  header {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    background: rgba(31, 58, 46, .88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(243, 234, 220, .1);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .logo { font-size: 30px; font-weight: 600; color: var(--beige); letter-spacing: .08em; }
+  .logo span { color: var(--caramel); font-size: 13px; letter-spacing: .3em; margin-left: 8px; text-transform: uppercase; font-family: 'Inter', sans-serif; }
+
+  /* Главный экран */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 0 80px;
+    color: var(--beige);
+    background:
+      radial-gradient(circle at 80% 20%, rgba(185, 138, 94, .28), transparent 45%),
+      radial-gradient(circle at 10% 90%, rgba(46, 84, 67, .6), transparent 50%),
+      linear-gradient(135deg, #1f3a2e 0%, #2a4a3b 45%, #4a2f22 100%);
+    position: relative; overflow: hidden;
+  }
+  .hero::after {
+    content: "1872";
+    position: absolute; right: -2%; bottom: -8%;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(140px, 30vw, 380px);
+    font-weight: 700;
+    color: rgba(243, 234, 220, .05);
+    line-height: 1; pointer-events: none;
+  }
+  .hero-inner { position: relative; z-index: 1; max-width: 700px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .3em; font-size: 12px; color: var(--caramel); margin-bottom: 22px; display: block; }
+  .hero h1 { font-size: clamp(38px, 7vw, 72px); line-height: 1.1; font-weight: 600; margin-bottom: 24px; }
+  .hero p { font-size: clamp(16px, 2.2vw, 20px); font-weight: 300; opacity: .88; max-width: 520px; margin-bottom: 38px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-ghost { border-color: rgba(243, 234, 220, .5); color: var(--beige); }
+  .btn-ghost:hover { background: var(--beige); color: var(--green); }
+
+  /* Секции */
+  section { padding: 100px 0; }
+  .section-head { text-align: center; margin-bottom: 56px; }
+  .section-head h2 { font-size: clamp(30px, 5vw, 46px); color: var(--brown); font-weight: 600; }
+  .section-head .line { width: 60px; height: 2px; background: var(--caramel); margin: 18px auto 0; }
+
+  /* Меню */
+  .menu { background: var(--cream); }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 36px 26px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(60, 38, 25, .07);
+    border: 1px solid rgba(185, 138, 94, .18);
+    transition: transform .35s ease, box-shadow .35s ease;
+  }
+  .card:hover { transform: translateY(-8px); box-shadow: var(--shadow); }
+  .icon {
+    width: 76px; height: 76px; margin: 0 auto 22px;
+    border-radius: 50%;
+    background: var(--beige);
+    display: grid; place-items: center;
+    color: var(--green);
+    transition: background .3s, color .3s;
+  }
+  .card:hover .icon { background: var(--green); color: var(--beige); }
+  .icon svg { width: 36px; height: 36px; }
+  .card h3 { font-size: 22px; color: var(--brown); margin-bottom: 10px; }
+  .card p { font-size: 15px; color: var(--brown-light); }
+
+  /* О нас */
+  .about { background: var(--green); color: var(--beige); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .about h2 { font-size: clamp(30px, 5vw, 46px); font-weight: 600; margin-bottom: 24px; }
+  .about p { font-weight: 300; opacity: .9; margin-bottom: 16px; font-size: 17px; }
+  .about-visual {
+    aspect-ratio: 1 / 1;
+    max-width: 420px; width: 100%; margin-inline: auto;
+    border-radius: 50% 50% 22px 22px;
+    background:
+      radial-gradient(circle at 30% 25%, rgba(243, 234, 220, .25), transparent 50%),
+      linear-gradient(160deg, var(--caramel), var(--brown));
+    display: grid; place-items: center;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, .3);
+    position: relative;
+  }
+  .about-visual svg { width: 46%; color: var(--beige); opacity: .95; }
+  .about-visual span {
+    position: absolute; bottom: 8%; font-family: 'Playfair Display', serif;
+    font-size: 36px; color: var(--beige); letter-spacing: .12em;
+  }
+
+  /* Контакты */
+  .contacts { background: var(--beige); }
+  .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 48px; }
+  .contact-item {
+    background: var(--cream);
+    border-radius: var(--radius);
+    padding: 32px 26px;
+    text-align: center;
+    border: 1px solid rgba(185, 138, 94, .25);
+  }
+  .contact-item .icon { width: 58px; height: 58px; background: #fff; margin-bottom: 16px; }
+  .contact-item .icon svg { width: 26px; height: 26px; }
+  .contact-item h3 { font-size: 18px; color: var(--brown); margin-bottom: 6px; }
+  .contact-item p, .contact-item a { color: var(--brown-light); font-size: 16px; }
+  .contact-item a:hover { color: var(--green); }
+  .route { text-align: center; }
+
+  /* Подвал */
+  footer { background: var(--brown); color: rgba(243, 234, 220, .7); text-align: center; padding: 34px 0; font-size: 14px; }
+  footer .logo { font-size: 26px; display: block; margin-bottom: 6px; }
+
+  /* Анимация появления */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s ease, transform .9s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  .delay-1 { transition-delay: .12s; }
+  .delay-2 { transition-delay: .24s; }
+  .delay-3 { transition-delay: .36s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* Адаптив */
+  @media (max-width: 960px) {
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    section { padding: 70px 0; }
+    .nav { height: 64px; }
+    .logo { font-size: 26px; }
+    .logo span { display: none; }
+    .btn-sm { padding: 9px 16px; font-size: 13px; }
+    .cards { grid-template-columns: 1fr; }
+    .hero-actions .btn { width: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#top" class="logo">1872<span>cafe</span></a>
+    <a href="tel:+79858721872" class="btn btn-primary btn-sm">Забронировать столик</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Главный экран -->
+  <div class="hero">
+    <div class="container hero-inner">
+      <span class="eyebrow reveal">1872 cafe · Москва</span>
+      <h1 class="reveal delay-1">Уютное кафе в центре Москвы</h1>
+      <p class="reveal delay-2">Вкусный кофе, десерты и завтраки. Ждем вас каждый день</p>
+      <div class="hero-actions reveal delay-3">
+        <a href="tel:+79858721872" class="btn btn-primary">Забронировать столик</a>
+        <a href="#menu" class="btn btn-ghost">Смотреть меню</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Меню -->
+  <section class="menu" id="menu">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Меню</h2>
+        <div class="line"></div>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1.5 1.5 1.5 1.5 3M12 3c0 1.5 1.5 1.5 1.5 3"/></svg>
+          </div>
+          <h3>Кофе</h3>
+          <p>Свежеобжаренные зерна, авторские напитки и альтернативные способы заваривания.</p>
+        </article>
+        <article class="card reveal delay-1">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M5 20v-5a7 7 0 0 1 14 0v5"/><path d="M9 11.5c.8-1.5 2-2.3 3-2.3"/><circle cx="12" cy="4.5" r="1.5"/><path d="M12 6v2"/></svg>
+          </div>
+          <h3>Десерты</h3>
+          <p>Нежные чизкейки, тарты и круассаны — всё готовим у нас каждое утро.</p>
+        </article>
+        <article class="card reveal delay-2">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M3 4v5M5 4v5M4 9v11M21 4c-1.5 1-2 3-2 5h2v11"/></svg>
+          </div>
+          <h3>Завтраки</h3>
+          <p>Яйца бенедикт, сырники, каши и гранола — подаём весь день до закрытия.</p>
+        </article>
+        <article class="card reveal delay-3">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"/><path d="M4 12a8 8 0 0 1 16 0"/><path d="M12 4v-1"/><path d="M5 16h14l-1 3H6l-1-3z"/></svg>
+          </div>
+          <h3>Бизнес-ланч</h3>
+          <p>Суп, горячее и напиток по выгодной цене — быстро, сытно и со вкусом.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- О нас -->
+  <section class="about" id="about">
+    <div class="container about-grid">
+      <div class="reveal">
+        <h2>О нас</h2>
+        <p>1872 cafe — это место, где хочется остаться подольше: тёплый свет, мягкие кресла, запах свежей выпечки и неспешная музыка.</p>
+        <p>Мы готовим из качественных продуктов, обжариваем кофе с любовью и встречаем каждого гостя как друга. Приходите на завтрак, деловой обед или просто за чашкой кофе и десертом.</p>
+      </div>
+      <div class="about-visual reveal delay-2" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1.5 1.5 1.5 1.5 3M12 3c0 1.5 1.5 1.5 1.5 3"/></svg>
+        <span>1872</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакты -->
+  <section class="contacts" id="contacts">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Контакты</h2>
+        <div class="line"></div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-item reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+          <h3>Адрес</h3>
+          <p>Москва, Ленинский проспект 72/2,<br>подъезд 18</p>
+        </div>
+        <div class="contact-item reveal delay-1">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div>
+          <h3>Телефон</h3>
+          <a href="tel:+79858721872">+7 985 872-18-72</a>
+        </div>
+        <div class="contact-item reveal delay-2">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3>Часы работы</h3>
+          <p>Ежедневно<br>09:00 — 22:00</p>
+        </div>
+      </div>
+      <div class="route reveal">
+        <a class="btn btn-green" target="_blank" rel="noopener"
+           href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%2072%2F2">Построить маршрут</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <span class="logo">1872</span>
+    © 2026 1872 cafe. Москва, Ленинский проспект 72/2
+  </div>
+</footer>
+
+<script>
+  // Плавное появление блоков при прокрутке
+  (function () {
+    var items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('visible'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>
